@@ -4,7 +4,7 @@
 안드로이드 공유 화면을 거쳐 **Gmail에 PDF가 첨부된 채로** 열리게 하는 정적 PWA입니다.
 
 - 배포: https://tanya409448-star.github.io/doc-scanner/
-- 앱 v1.0.0 / 서비스워커 캐시 `doc-scan-v1`
+- 앱 v1.1.0 / 서비스워커 캐시 `doc-scan-v2`
 - 외부 라이브러리·CDN 없음(모두 오프라인 동작), 로그인·서버 없음
 
 ## 만든 방식
@@ -15,7 +15,7 @@
 | `sw.js` | 앱 껍데기 캐시(오프라인 실행). 파일을 고치면 `CACHE_VERSION`을 올립니다 |
 | `manifest.webmanifest` | 설치(홈 화면에 추가) 정보 |
 | `icon-192.png` / `icon-512.png` | 아이콘 (`tools/make_icons.py`로 생성) |
-| `tools/e2e_mobile.py` | 헤드리스 크롬 390×844 실기기 흐름 검증(84항목) |
+| `tools/e2e_mobile.py` | 헤드리스 크롬 390×844 실기기 흐름 검증(96항목) |
 | `tools/e2e_live.py` | 배포된 실제 주소 검증(HTTP·SW·설치 가능성·오프라인·PDF) |
 | `preview/` | 화면 캡처 |
 
@@ -32,7 +32,8 @@
 4. **PDF 1장** — A4(595.28×841.89pt)에 여백 16pt로 맞춰 JPEG(DCTDecode) 삽입, 직접 쓴 최소 PDF.
    파일 이름 `수료증-YYYYMMDD-HHMMSS.pdf`.
 5. **전달** — `navigator.share({files:[pdf]})`로 공유 시트 → Gmail 첨부. 미지원이면 다운로드 + 안내.
-6. **보관함** — IndexedDB(`doc-scanner` DB의 `scans`)에 PDF·JPG·썸네일 보관, 다시 보내기·저장·삭제.
+6. **보관함** — IndexedDB(`doc-scanner` DB의 `scans`)에 PDF·JPG·썸네일 보관, 다시 보내기·PDF 저장·이미지(JPG) 저장·크게 보기·삭제.
+7. **이미지 저장** — 미리보기·보관함·크게 보기 화면의 `🖼️ 이미지로 저장`이 `수료증-YYYYMMDD-HHMMSS.jpg`를 다운로드 폴더로 내려보내 갤러리 앱에서도 열립니다(안드로이드 크롬은 처음 한 번 '여러 파일 다운로드 허용'을 물을 수 있음).
 
 ## 고칠 때
 

@@ -3,7 +3,7 @@
  * 파일을 고칠 때는 아래 CACHE_VERSION 을 올리세요 (예: doc-scan-v1 → doc-scan-v2).
  * 보관함(스캔한 PDF)은 IndexedDB에 있어서 이 캐시와는 별개입니다.
  */
-const CACHE_VERSION = 'doc-scan-v1';
+const CACHE_VERSION = 'doc-scan-v2';
 const ASSETS = [
   './',
   './index.html',
