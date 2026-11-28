@@ -15,7 +15,7 @@
 | `sw.js` | 앱 껍데기 캐시(오프라인 실행). 파일을 고치면 `CACHE_VERSION`을 올립니다 |
 | `manifest.webmanifest` | 설치(홈 화면에 추가) 정보 |
 | `icon-192.png` / `icon-512.png` | 아이콘 (`tools/make_icons.py`로 생성) |
-| `tools/e2e_mobile.py` | 헤드리스 크롬 390×844 실기기 흐름 검증(96항목) |
+| `tools/e2e_mobile.py` | 헤드리스 크롬 390×844 실기기 흐름 검증(97항목) |
 | `tools/e2e_live.py` | 배포된 실제 주소 검증(HTTP·SW·설치 가능성·오프라인·PDF) |
 | `preview/` | 화면 캡처 |
 
